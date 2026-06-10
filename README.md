@@ -90,3 +90,42 @@ nova_project_folder/
         ├── node/
         └── package.json
 ```
+
+## 🎥 Demo
+
+A single camera node publishes frames through Nova IPC while multiple independent processes subscribe and perform different operations in parallel.
+
+https://github.com/user-attachments/assets/9d86e4c6-fda9-48aa-9402-df3cd5067733
+
+**What's happening in this demo?**
+
+- One camera publisher
+- Shared memory transport via NovaBus
+- Pub/Sub frame distribution
+- Independent processing nodes
+- Real-time computer vision pipeline
+- Processes remain fully decoupled
+
+```text
+Camera Node
+     │
+     ▼
+camera_frames
+     │
+ ┌───┴─────────┐
+ ▼             ▼
+
+Cartoon      Other CV
+ Node         Nodes
+```
+
+
+---
+
+## 🚀 Roadmap
+
+- cgroups-based CPU & memory limiting
+- Resource quotas per process
+- Podman container support
+- Container orchestration from NovaSupervisor
+- Enhanced deployment workflows
