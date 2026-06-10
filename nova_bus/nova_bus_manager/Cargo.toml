@@ -1,0 +1,37 @@
+# =============================================================================
+# nova_bus_manager — Cargo.toml
+# =============================================================================
+# Standalone binary spawned by NovaSupervisor via erlexec.
+#
+# Responsibilities:
+#   - Parse config from CLI arg
+#   - Create iceoryx2 services for all configured zones
+#   - Manage zone lifecycle (create / expire / destroy)
+#   - Enforce permissions at the manager level
+#   - Communicate with NovaSupervisor via stdio protocol
+#   - Report metrics periodically
+#   - Monitor zone health (watchdog)
+# =============================================================================
+
+[package]
+name        = "nova_bus_manager"
+version     = "0.1.0"
+edition     = "2021"
+description = "nova_bus manager binary — spawned by NovaSupervisor"
+license     = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "nova_bus_manager"
+path = "src/main.rs"
+
+[dependencies]
+nova_bus_core = { path = "../nova_bus_core" }
+iceoryx2      = { workspace = true }
+serde         = { workspace = true }
+serde_json    = { workspace = true }
+parking_lot   = { workspace = true }
+thiserror     = { workspace = true }
+tracing       = { workspace = true }
+tracing-subscriber = { workspace = true }
+clap          = { workspace = true }
+crossbeam-channel = { workspace = true }

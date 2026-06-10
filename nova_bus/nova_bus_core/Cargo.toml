@@ -1,0 +1,34 @@
+# =============================================================================
+# nova_bus_core — Cargo.toml
+# =============================================================================
+# Shared library crate.  Every other nova_bus crate depends on this.
+# No binary targets.  No feature-gated code that bleeds into public API.
+#
+# Feature flags
+#   dev-trace  → enables dev_log! macros (compile-time strip in release)
+#                set via:  RUSTFLAGS='--cfg feature="dev-trace"'
+#                or:       cargo build --features nova_bus_core/dev-trace
+# =============================================================================
+
+[package]
+name        = "nova_bus_core"
+version     = "0.1.0"
+edition     = "2021"
+description = "Shared types, config, transport wrappers and logging for nova_bus"
+license     = "MIT OR Apache-2.0"
+
+[features]
+# When `dev-trace` is active, dev_log! macros emit output.
+# When absent (production builds), the macro bodies are empty and the
+# compiler optimises them to zero instructions.
+dev-trace = []
+
+[dependencies]
+iceoryx2          = { workspace = true }
+serde             = { workspace = true }
+serde_json        = { workspace = true }
+parking_lot       = { workspace = true }
+dashmap           = { workspace = true }
+thiserror         = { workspace = true }
+tracing           = { workspace = true }
+chrono            = { workspace = true }

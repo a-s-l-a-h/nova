@@ -1,0 +1,176 @@
+# ==========================================
+# Nova Specific Ignores (Personal/Dev files)
+# ==========================================
+fullcode/
+**/fullcode/
+note.txt
+**/note.txt
+fullpicture.txt
+**/fullpicture.txt
+
+# ==========================================
+# Nova Supervisor Specifics
+# ==========================================
+# Ignore the local Mnesia database storage
+/nova_data/
+**/nova_data/
+
+# Ignore bundled external tools (like downloaded code-server binaries)
+/nova_tools/
+**/nova_tools/
+.nova-code-server/
+**/.nova-code-server/
+
+# Ignore the Burrito single-executable output folder
+/burrito_out/
+**/burrito_out/
+
+# Ignore logs
+/logs/
+**/logs/
+
+# ==========================================
+# Elixir / Phoenix / Erlang Build Artifacts
+# ==========================================
+/_build/
+**/_build/
+/deps/
+**/deps/
+/*.ez
+erl_crash.dump
+*.dump
+
+# IDE / Editor folders for Elixir
+/.elixir_ls/
+**/.elixir_ls/
+/.lexical/
+**/.lexical/
+
+# ==========================================
+# Rust Build Artifacts (For parent folder safety)
+# ==========================================
+target/
+**/target/
+Cargo.lock
+
+# ==========================================
+# OS / Temp files
+# ==========================================
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# ==========================================
+# Nova Specific Ignores
+# ==========================================
+# Ignore fullcode directory anywhere
+fullcode/
+**/fullcode/
+
+# Ignore personal notes anywhere
+note.txt
+**/note.txt
+fullpicture.txt
+**/fullpicture.txt
+
+# ==========================================
+# Build folders (Rust, Node, etc)
+# ==========================================
+target/
+**/target/
+
+build/
+**/build/
+dist/
+**/dist/
+out/
+**/out/
+release/
+**/release/
+debug/
+**/debug/
+bin/
+**/bin/
+obj/
+**/obj/
+coverage/
+**/coverage/
+
+# ==========================================
+# Lock files & Temp Text files
+# ==========================================
+*.lock
+**/*.lock
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
+Cargo.lock
+composer.lock
+Gemfile.lock
+Podfile.lock
+Pipfile.lock
+poetry.lock
+
+# Ignore general text files but EXCLUDE CMakeLists.txt if needed in C projects
+*.txt
+!CMakeLists.txt
+
+# ==========================================
+# Logs / temp
+# ==========================================
+*.log
+**/*.log
+tmp/
+temp/
+.cache/
+
+# ==========================================
+# OS files
+# ==========================================
+.DS_Store
+Thumbs.db
+
+
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Test and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Type checkers and linters
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.tox/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

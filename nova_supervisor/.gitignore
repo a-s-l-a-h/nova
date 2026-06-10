@@ -1,0 +1,104 @@
+# ==========================================
+# Nova Specific Ignores (Personal/Dev files)
+# ==========================================
+fullcode/
+**/fullcode/
+note.txt
+**/note.txt
+fullpicture.txt
+**/fullpicture.txt
+
+# ==========================================
+# Nova Supervisor Specifics
+# ==========================================
+# Ignore the local Mnesia database storage
+/nova_data/
+**/nova_data/
+
+# Ignore bundled external tools (like downloaded code-server binaries)
+/nova_tools/
+**/nova_tools/
+.nova-code-server/
+**/.nova-code-server/
+
+# Ignore the Burrito single-executable output folder
+/burrito_out/
+**/burrito_out/
+
+# Ignore logs
+/logs/
+**/logs/
+
+# ==========================================
+# Elixir / Phoenix / Erlang Build Artifacts
+# ==========================================
+/_build/
+**/_build/
+/deps/
+**/deps/
+/*.ez
+erl_crash.dump
+*.dump
+
+# IDE / Editor folders for Elixir
+/.elixir_ls/
+**/.elixir_ls/
+/.lexical/
+**/.lexical/
+
+# ==========================================
+# Rust Build Artifacts (For parent folder safety)
+# ==========================================
+target/
+**/target/
+Cargo.lock
+
+# ==========================================
+# OS / Temp files
+# ==========================================
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# The directory Mix will write compiled artifacts to.
+/_build/
+
+# If you run "mix test --cover", coverage assets end up here.
+/cover/
+
+# The directory Mix downloads your dependencies sources to.
+/deps/
+
+# Where 3rd-party dependencies like ExDoc output generated docs.
+/doc/
+/fullcode/
+/burrito_out/
+/nova_data/
+/nova_tools/
+
+# Ignore .fetch files in case you like to edit your project deps locally.
+/.fetch
+
+# If the VM crashes, it generates a dump, let's ignore it too.
+erl_crash.dump
+
+# Also ignore archive artifacts (built via "mix archive.build").
+*.ez
+
+# Temporary files, for example, from tests.
+/tmp/
+
+# Ignore package tarball (built via "mix hex.build").
+nova_supervisor-*.tar
+
+# Ignore assets that are produced by build tools.
+/priv/static/assets/
+
+# Ignore digested assets cache.
+/priv/static/cache_manifest.json
+
+# In case you use Node.js/npm, you want to ignore these.
+npm-debug.log
+/assets/node_modules/
+

@@ -1,0 +1,15 @@
+[package]
+name = "nova_bus_c_api"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "nova_bus_c_api"
+# cdylib tells Rust to compile a standard, universal C-compatible DLL/SO
+crate-type = ["cdylib"]
+
+[dependencies]
+nova_bus_core = { path = "../../nova_bus_core" }
+nova_bus_client = { path = "../../nova_bus_client" }
+lazy_static = "1.4"
+serde_json = { workspace = true } 

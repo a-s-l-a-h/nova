@@ -1,0 +1,11 @@
+[package]
+name = "nova_bus_client"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+nova_bus_core = { path = "../nova_bus_core" }
+iceoryx2 = { workspace = true }
+parking_lot = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

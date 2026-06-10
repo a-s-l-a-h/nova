@@ -1,0 +1,64 @@
+
+/* Full page dashboard reset */
+body, html { margin: 0; padding: 0; height: 100vh; overflow: hidden; background: var(--pico-background-color); }
+
+/* App Layout */
+.app-container { display: flex; height: 100vh; width: 100vw; }
+.app-sidebar { 
+  width: 280px; 
+  flex-shrink: 0; 
+  padding: 1rem; 
+  overflow-y: auto; 
+  border-right: 1px solid var(--pico-muted-border-color); 
+  background: var(--pico-background-color); 
+}
+.app-main { 
+  flex: 1; 
+  padding: 2rem; 
+  overflow-y: auto; 
+  /* Override Pico's default <main> container limits */
+  max-width: 100%;
+  margin: 0;
+}
+
+/* Sidebar Navigation Reset */
+.app-sidebar nav ul { padding: 0; margin: 0; list-style: none; }
+.app-sidebar nav ul li { margin-bottom: 0.25rem; }
+.app-sidebar nav ul li a { 
+  display: block; 
+  padding: 0.5rem 1rem; 
+  border-radius: var(--pico-border-radius); 
+  text-decoration: none; 
+  color: var(--pico-color);
+}
+.app-sidebar nav ul li a:hover { 
+  background: var(--pico-form-element-background-color); 
+}
+.app-sidebar nav ul li a.contrast { 
+  background: var(--pico-primary-background); 
+  color: var(--pico-primary-inverse); 
+}
+
+/* Helpers */
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.flex-gap { display: flex; gap: 1rem; align-items: center; }
+.flex-gap-sm { display: flex; gap: 0.5rem; align-items: center; }
+.mt-1 { margin-top: 1rem; }
+.mb-1 { margin-bottom: 1rem; }
+.text-danger { color: var(--pico-del-color); }
+.text-success { color: var(--pico-ins-color); }
+.text-muted { color: var(--pico-muted-color); font-size: 0.85em; }
+
+/* Flash Toasts */
+#flash-group { position: fixed; top: 1rem; right: 1rem; z-index: 999; max-width: 350px; }
+.toast { 
+  margin-bottom: 1rem; 
+  padding: 1rem; 
+  border-radius: var(--pico-border-radius); 
+  background: var(--pico-card-background-color); 
+  box-shadow: var(--pico-card-box-shadow); 
+  border-left: 4px solid var(--pico-primary-background); 
+}
+.toast.error { border-left-color: var(--pico-del-color); }
+.toast-header { font-weight: bold; margin-bottom: 0.25rem; display: flex; justify-content: space-between;}
+.toast-close { cursor: pointer; opacity: 0.5; background: none; border: none; padding: 0; color: inherit; font-size: 1.5rem; line-height: 1;}

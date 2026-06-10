@@ -1,0 +1,59 @@
+# =============================================================================
+# nova_bus — Workspace Root
+# =============================================================================
+# All nova_bus crates live in one Cargo workspace so that:
+#   - a single `cargo build --release` compiles everything
+#   - dependency versions are unified (no version drift between crates)
+#   - `cargo test` runs all crates together
+#
+# Crate roles:
+#   nova_bus_core    → shared types, config, transport wrappers, logging
+#   nova_bus_manager → standalone binary run by NovaSupervisor via erlexec
+#   nova_bus_client  → in-process library linked by developer processes
+#   nova_bus_cli     → standalone `novabus` CLI tool
+#   nova_bus_bindings → optional C ABI and Elixir Port bindings
+# =============================================================================
+
+[workspace]
+resolver = "2"
+members = [
+    "nova_bus_core",
+    "nova_bus_manager",
+    "nova_bus_client",
+    #"nova_bus_cli",
+    "nova_bus_bindings/c_api",
+    #"nova_bus_bindings/python",
+]
+
+
+#   "nova_bus_bindings/c_api",
+#    "nova_bus_bindings/elixir",
+
+# ── Shared dependency versions ────────────────────────────────────────────────
+# Pin everything here so all workspace crates stay in sync.
+[workspace.dependencies]
+iceoryx2          = { version = "0.8.1", default-features = false, features = ["std"] }
+serde             = { version = "1.0",  features = ["derive"] }
+serde_json        = "1.0"
+parking_lot       = "0.12"
+dashmap           = "5"
+thiserror         = "1"
+tracing           = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+chrono            = { version = "0.4", features = ["serde"] }
+clap              = { version = "4",   features = ["derive"] }
+crossbeam-channel = "0.5"
+atomic-counter    = "1.0"
+
+# ── Release profile ───────────────────────────────────────────────────────────
+[profile.release]
+opt-level     = 3
+lto           = "thin"    # thin LTO: good balance of compile speed vs runtime
+codegen-units = 1         # single CGU for best inlining across module boundaries
+panic         = "abort"   # smaller binary; no unwinding machinery in production
+strip         = "symbols" # strip debug symbols from release binary
+
+# ── Dev profile ───────────────────────────────────────────────────────────────
+[profile.dev]
+opt-level = 1             # mild optimisation so tests are not painfully slow
+debug     = true

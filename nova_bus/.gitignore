@@ -1,0 +1,143 @@
+# ==========================================
+# Nova Specific Ignores
+# ==========================================
+# Ignore fullcode directory anywhere
+fullcode/
+**/fullcode/
+
+# Ignore personal notes anywhere
+note.txt
+**/note.txt
+fullpicture.txt
+**/fullpicture.txt
+
+# ==========================================
+# Build folders (Rust, Node, etc)
+# ==========================================
+target/
+**/target/
+
+build/
+**/build/
+dist/
+**/dist/
+out/
+**/out/
+release/
+**/release/
+debug/
+**/debug/
+bin/
+**/bin/
+obj/
+**/obj/
+coverage/
+**/coverage/
+
+# ==========================================
+# Lock files & Temp Text files
+# ==========================================
+*.lock
+**/*.lock
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
+Cargo.lock
+composer.lock
+Gemfile.lock
+Podfile.lock
+Pipfile.lock
+poetry.lock
+
+# Ignore general text files but EXCLUDE CMakeLists.txt if needed in C projects
+*.txt
+!CMakeLists.txt
+
+# ==========================================
+# Logs / temp
+# ==========================================
+*.log
+**/*.log
+tmp/
+temp/
+.cache/
+
+# ==========================================
+# OS files
+# ==========================================
+.DS_Store
+Thumbs.db
+
+
+
+build/
+**/build/
+fullcode/
+
+
+dist/
+**/dist/
+
+out/
+**/out/
+
+target/
+**/target/
+
+release/
+**/release/
+
+debug/
+**/debug/
+
+bin/
+**/bin/
+
+obj/
+**/obj/
+
+coverage/
+**/coverage/
+
+.next/
+**/.next/
+
+.nuxt/
+**/.nuxt/
+
+.svelte-kit/
+**/.svelte-kit/
+
+# =========================
+# Lock files (anywhere)
+# =========================
+*.lock
+**/*.lock
+
+*.txt
+
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
+Cargo.lock
+composer.lock
+Gemfile.lock
+Podfile.lock
+Pipfile.lock
+poetry.lock
+
+# =========================
+# Logs / temp
+# =========================
+*.log
+tmp/
+temp/
+.cache/
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db

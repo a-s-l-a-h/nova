@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+
+<!-- <.live_title default="NovaSupervisor" suffix=" · Phoenix Framework" phx-no-format><%= assigns[:page_title] %></.live_title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"> -->
+
+
+   <.live_title default="NovaSupervisor" suffix=" · Phoenix Framework" phx-no-format><%= assigns[:page_title] %></.live_title>
+
+    
+    <link phx-track-static rel="stylesheet" href={~p"/assets/pico.min.css"} />
+
+    <style>
+
+
+    <style>
+      :root {
+  --ns-sidebar: 240px;
+  --ns-radius: 8px;
+  --ns-radius-lg: 10px;
+  --ns-gap: 20px;
+  font-size: 15px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+body, html {
+  margin: 0; padding: 0;
+  height: 100vh; overflow: hidden;
+  background: var(--pico-background-color);
+  color: var(--pico-color);
+  font-size: 15px;
+  line-height: 1.5;
+}
+div[data-phx-main] { height: 100%; width: 100%; }
+
+/* ── App shell ── */
+.app-container { display: flex; height: 100%; width: 100%; }
+
+/* ── Sidebar ── */
+.app-sidebar {
+  width: var(--ns-sidebar);
+  min-width: 180px;
+  max-width: 500px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--pico-card-background-color);
+  border-right: 1px solid var(--pico-muted-border-color);
+  overflow: hidden;
+}
+.app-sidebar .sidebar-brand {
+  padding: 20px 16px 14px;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+.app-sidebar .sidebar-brand h2 {
+  margin: 0; font-size: 18px; font-weight: 600; line-height: 1.2;
+}
+.app-sidebar .sidebar-brand p {
+  margin: 2px 0 0; font-size: 12px;
+  color: var(--pico-muted-color);
+}
+.app-sidebar nav {
+  flex: 1; overflow-y: auto; padding: 8px 0;
+}
+.app-sidebar nav ul {
+  list-style: none; margin: 0; padding: 0;
+}
+.app-sidebar nav ul li a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px;
+  font-size: 14px; font-weight: 500;
+  text-decoration: none;
+  color: var(--pico-muted-color);
+  border-left: 2px solid transparent;
+  transition: background 0.15s, color 0.15s;
+}
+.app-sidebar nav ul li a:hover {
+  background: var(--pico-form-element-background-color);
+  color: var(--pico-color);
+}
+.app-sidebar nav ul li a.contrast {
+  color: var(--pico-color);
+  background: var(--pico-form-element-background-color);
+  border-left-color: var(--pico-primary);
+}
+.app-sidebar .sidebar-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--pico-muted-border-color);
+}
+
+/* ── Sidebar status dot ── */
+.status-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--pico-muted-border-color);
+  flex-shrink: 0;
+}
+.status-dot.on { background: var(--pico-ins-color); }
+
+/* ── Resize bar ── */
+.sidebar-resizer {
+  width: 4px; cursor: col-resize; flex-shrink: 0;
+  background: var(--pico-muted-border-color);
+  transition: background 0.15s, width 0.1s;
+  z-index: 10;
+}
+.sidebar-resizer:hover, .sidebar-resizer.active {
+  background: var(--pico-primary); width: 4px;
+}
+
+/* ── Main content ── */
+.app-main {
+  flex: 1; overflow-y: auto;
+  padding: 28px 32px;
+  min-width: 0;
+}
+
+/* ── Page header ── */
+.page-header {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.page-header h2 { margin: 0; font-size: 20px; font-weight: 600; }
+
+/* ── Tab nav ── */
+.tab-nav {
+  display: flex; gap: 0;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  margin-bottom: 24px;
+}
+.tab-nav a {
+  padding: 10px 18px;
+  font-size: 14px; font-weight: 500;
+  text-decoration: none;
+  color: var(--pico-muted-color);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s;
+}
+.tab-nav a:hover { color: var(--pico-color); }
+.tab-nav a.active {
+  color: var(--pico-color);
+  border-bottom-color: var(--pico-primary);
+}
+
+/* ── Cards ── */
+.ns-card {
+  background: var(--pico-card-background-color);
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--ns-radius-lg);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.ns-card-header {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.ns-card-title {
+  font-size: 15px; font-weight: 600; margin: 0;
+}
+
+/* ── Process rows ── */
+.proc-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+.proc-row:last-child { border-bottom: none; }
+.proc-name { font-size: 14px; font-weight: 600; min-width: 100px; }
+.proc-cmd {
+  flex: 1; font-family: monospace; font-size: 13px;
+  color: var(--pico-muted-color);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ── Status badges ── */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 12px; font-weight: 500;
+  white-space: nowrap;
+}
+.badge-running { background: rgba(29,158,117,0.15); color: var(--pico-ins-color); }
+.badge-ok      { background: rgba(29,158,117,0.15); color: var(--pico-ins-color); }
+.badge-error   { background: rgba(220,53,69,0.12);  color: var(--pico-del-color); }
+.badge-stopped { background: var(--pico-form-element-background-color);
+                 color: var(--pico-muted-color);
+                 border: 1px solid var(--pico-muted-border-color); }
+.badge-pending { background: var(--pico-form-element-background-color);
+                 color: var(--pico-muted-color);
+                 border: 1px solid var(--pico-muted-border-color); }
+
+/* ── Buttons ── */
+button, [role="button"] {
+  font-size: 14px;
+  border-radius: var(--ns-radius);
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+button:hover { opacity: 0.85; }
+
+/* Small action button */
+.btn-sm {
+  font-size: 12px !important;
+  padding: 5px 10px !important;
+}
+
+/* ── Forms ── */
+input, select, textarea {
+  font-size: 14px;
+  border-radius: var(--ns-radius);
+}
+label { font-size: 14px; font-weight: 500; }
+fieldset { border: none; padding: 0; margin: 0 0 12px; }
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+/* ── Code / log areas ── */
+pre {
+  background: var(--pico-form-element-background-color);
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--ns-radius);
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+  max-height: 200px;
+  overflow-y: auto;
+}
+code { font-size: 13px; }
+
+/* ── Inline cmd preview ── */
+.cmd-preview {
+  background: var(--pico-form-element-background-color);
+  border: 1px solid var(--pico-form-element-border-color);
+  border-radius: var(--ns-radius);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.cmd-preview-line {
+  padding: 6px 14px;
+  font-family: monospace;
+  font-size: 13px;
+  color: var(--pico-muted-color);
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--pico-form-element-border-color);
+}
+.cmd-preview-line:last-child { border-bottom: none; }
+.cmd-prompt { color: var(--pico-primary); font-weight: 600; }
+
+/* ── Sub-cards (process + IDE side by side) ── */
+.sub-card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+.sub-card {
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--ns-radius);
+  padding: 14px;
+}
+.sub-card-title {
+  font-size: 13px; font-weight: 600;
+  margin: 0 0 10px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+/* ── Utility helpers ── */
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.flex-gap     { display: flex; gap: 12px; align-items: center; }
+.flex-gap-sm  { display: flex; gap: 8px;  align-items: center; }
+.mt-1  { margin-top: 12px; }
+.mb-1  { margin-bottom: 12px; }
+.mb-2  { margin-bottom: 20px; }
+.text-muted   { color: var(--pico-muted-color); font-size: 13px; }
+.text-danger  { color: var(--pico-del-color); }
+.text-success { color: var(--pico-ins-color); }
+.text-sm      { font-size: 13px; }
+
+/* ── Flash toasts ── */
+#flash-group {
+  position: fixed; top: 16px; right: 16px;
+  z-index: 999; max-width: 360px;
+}
+.toast {
+  margin-bottom: 10px; padding: 14px 16px;
+  border-radius: var(--ns-radius);
+  background: var(--pico-card-background-color);
+  border: 1px solid var(--pico-muted-border-color);
+  border-left: 3px solid var(--pico-primary);
+  font-size: 14px;
+}
+/* ── Code / log areas ── */
+pre {
+  background: var(--pico-form-element-background-color);
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--ns-radius);
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+  max-height: 200px;
+  overflow-y: auto;
+}
+code { font-size: 13px; }
+
+/* ── NEW: Fixed Size, Auto-Scrolling, Wrapping Log Boxes ── */
+pre.log-box {
+  height: 220px;              /* Strictly fixed height to keep original size */
+  max-height: 220px;
+  overflow-y: auto;           /* Small scroll for this card only */
+  overflow-x: hidden;         /* No horizontal extending */
+  display: flex;
+  flex-direction: column-reverse; /* Auto-scroll to bottom natively */
+  padding: 12px 14px;
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+.log-line {
+  white-space: pre-wrap;      /* Wrap text to the next line */
+  word-break: break-all;      /* Prevent extremely long strings from stretching GUI */
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.toast.error { border-left-color: var(--pico-del-color); }
+.toast-header {
+  font-weight: 600; font-size: 14px;
+  margin-bottom: 4px;
+  display: flex; justify-content: space-between;
+}
+.btn-primary {
+  background: var(--pico-primary);
+  color: var(--pico-primary-inverse);
+  border-color: var(--pico-primary);
+}
+.toast-close {
+  cursor: pointer; background: none; border: none;
+  padding: 0; color: inherit; font-size: 18px;
+  line-height: 1; opacity: 0.6;
+}
+.toast-close:hover { opacity: 1; }
+    </style>
+
+    <script defer phx-track-static type="text/javascript" src={~p"/assets/js/app.js"}></script>
+
+    <!-- Theme Logic -->
+    <script>
+      (() => {
+        const setTheme = (theme) => {
+          if (theme === "system") {
+            localStorage.removeItem("phx:theme");
+            document.documentElement.removeAttribute("data-theme");
+          } else {
+            localStorage.setItem("phx:theme", theme);
+            document.documentElement.setAttribute("data-theme", theme);
+          }
+        };
+        if (!document.documentElement.hasAttribute("data-theme")) {
+          setTheme(localStorage.getItem("phx:theme") || "dark");
+        }
+        window.addEventListener("storage", (e) => e.key === "phx:theme" && setTheme(e.newValue || "dark"));
+        window.addEventListener("phx:set-theme", (e) => setTheme(e.target.dataset.phxTheme));
+      })();
+    </script>
+
+    <!-- Professional Drag-to-Resize Logic (Works perfectly with LiveView) -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        let isResizing = false;
+        let sidebar = null;
+
+        document.addEventListener("mousedown", (e) => {
+          if (e.target.id === "sidebar-resizer") {
+            isResizing = true;
+            sidebar = document.getElementById("app-sidebar");
+            e.target.classList.add("active");
+            document.body.style.cursor = "col-resize";
+            document.body.style.userSelect = "none"; // Prevent highlighting text while dragging
+          }
+        });
+
+        document.addEventListener("mousemove", (e) => {
+          if (!isResizing || !sidebar) return;
+          // Calculate new width based on mouse X position
+          let newWidth = e.clientX;
+          // Constrain width between 200px and 600px
+          if (newWidth >= 200 && newWidth <= 600) {
+            sidebar.style.width = newWidth + "px";
+          }
+        });
+
+        document.addEventListener("mouseup", () => {
+          if (isResizing) {
+            isResizing = false;
+            document.getElementById("sidebar-resizer")?.classList.remove("active");
+            document.body.style.cursor = "";
+            document.body.style.userSelect = "";
+          }
+        });
+      });
+    </script>
+  </head>
+  <body>
+    {@inner_content}
+  </body>
+</html>
